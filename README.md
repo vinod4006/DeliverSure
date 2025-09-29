@@ -26,6 +26,14 @@ DeliverSure implements a simple yet powerful correlation engine that:
 - Customer feedback and complaints (10,002 records)
 - Reference data: clients, warehouses, drivers
 
+### 🤖 AI-Enhanced Intelligence (Optional)
+- **OpenAI GPT-4 Integration**: Advanced natural language insights
+- **Anthropic Claude Support**: Context-aware business recommendations  
+- **Local LLM Options**: On-premises deployment for data privacy
+- **Natural Language Queries**: Ask questions in plain English
+- **Predictive Analytics**: AI-powered failure pattern forecasting
+- **Multi-Stakeholder Reports**: Tailored insights for different audiences
+
 ### 🎯 Business Use Cases Supported
 
 1. **City-Specific Analysis**: "Why were deliveries delayed in Mumbai yesterday?"
@@ -72,8 +80,23 @@ python comprehensive_analyzer.py
 # Run basic analysis (subset of use cases)
 python delivery_analyzer.py
 
+# Run AI-enhanced analysis (requires API key)
+python ai_enhanced_analyzer.py
+
 # View system architecture
 python architecture_diagram.py
+```
+
+### AI Enhancement (Optional)
+```bash
+# Install AI dependencies
+pip install openai anthropic
+
+# Set API key
+export OPENAI_API_KEY="your-api-key-here"
+
+# Run with AI-powered insights
+python ai_enhanced_analyzer.py
 ```
 
 ## Sample Output
@@ -167,8 +190,11 @@ DeliverSure/
 │   └── drivers.csv
 ├── comprehensive_analyzer.py     # Full 6 use case implementation
 ├── delivery_analyzer.py         # Basic 3 use case implementation  
+├── ai_enhanced_analyzer.py      # AI-powered insights with LLM integration
+├── demo_script.py               # Guided demo for video recording
 ├── architecture_diagram.py      # System diagram generator
 ├── DeliverSure_Solution_Documentation.md
+├── AI_Integration_Guide.md      # Complete guide for AI enhancement
 └── README.md
 ```
 
