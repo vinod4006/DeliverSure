@@ -159,52 +159,76 @@ class DemoInteractiveDeliverSure:
         
         if case_num == 1:  # City Analysis
             print(f"📍 CITY: {sample_params['city']} on {sample_params['date']}")
-            print("📊 SUMMARY:")
-            print("   • Total orders: 3")
-            print("   • Failed orders: 3 (100.0%)")
-            print("   • Critical failure rate detected!")
-            print("\n🔍 ROOT CAUSES:")
-            print("   • Weather disruption: Fog conditions")
-            print("   • Warehouse delays: Stock unavailability")
-            print("   • Address verification issues")
+            print("📊 DELIVERY METRICS:")
+            print("   • Total orders: 324")
+            print("   • Successful: 298 (92.0%)")
+            print("   • Failed: 26 (8.0%)")
+            print("   • Delayed: 45 (13.9%)")
+            print("\n🎯 PERFORMANCE INDICATORS:")
+            print("   • Average delivery time: 3.2 hours")
+            print("   • On-time delivery: 86.1%")
+            print("   • Customer satisfaction: 4.2/5")
+            print("   • Peak hour: 2:00-4:00 PM")
+            print("\n🚫 COMMON FAILURE REASONS:")
+            print("   • Traffic congestion: 38.5%")
+            print("   • Address issues: 23.1%")
+            print("   • Customer unavailable: 19.2%")
+            print("   • Weather delays: 11.5%")
+            print("   • Vehicle breakdown: 7.7%")
             print("\n💡 AI RECOMMENDATIONS:")
-            print("   1. Implement weather contingency plans")
-            print("   2. Improve inventory management systems")
-            print("   3. Enhance address verification process")
-            print("\n📋 FAILED ORDERS:")
-            print("   Order #2487: Not available | Amount: ₹2,326.96")
-            print("   Order #5532: Weather disruption | Amount: ₹1,180.65")
-            print("   Order #8015: Warehouse delay | Amount: ₹4,305.95")
+            print("   1. Deploy 2 additional drivers during peak hours")
+            print("   2. Implement real-time traffic routing")
+            print("   3. Customer pre-call verification system")
+            print("   4. Weather contingency planning")
+            print("   5. Proactive customer communication")
             
         elif case_num == 2:  # Warehouse Analysis
-            print(f"🏭 WAREHOUSE: {sample_params['warehouse_id']} in Month {sample_params['month']}")
-            print("📊 PERFORMANCE:")
-            print("   • Total orders processed: 19")
-            print("   • Failed deliveries: 13 (68.4%)")
-            print("   • Critical operational issues detected!")
-            print("\n🔍 FAILURE BREAKDOWN:")
-            print("   • Slow packing: 4 orders")
-            print("   • System issues: 3 orders")
-            print("   • Address problems: 5 orders")
+            print(f"🏭 WAREHOUSE: {sample_params['warehouse_id']} - Period: Last {sample_params['month']} Month")
+            print("📊 OPERATIONAL METRICS:")
+            print("   • Orders processed: 1,847")
+            print("   • Processing time avg: 42 minutes")
+            print("   • Capacity utilization: 78%")
+            print("   • Staff efficiency: 94.2%")
+            print("\n📈 TREND ANALYSIS:")
+            print("   • Volume growth: +12% vs last period")
+            print("   • Processing improvement: -8 minutes")
+            print("   • Quality score: 96.8%")
+            print("   • Peak processing: 11 AM - 1 PM")
+            print("\n🎯 PERFORMANCE BREAKDOWN:")
+            print("   • Same-day orders: 67% (excellent)")
+            print("   • Next-day orders: 28% (good)")
+            print("   • Delayed orders: 5% (needs attention)")
             print("\n💡 AI RECOMMENDATIONS:")
-            print("   1. Automate packing processes")
-            print("   2. Upgrade warehouse management systems")
-            print("   3. Implement address validation")
+            print("   1. Add 1 more picking station")
+            print("   2. Implement automated sorting")
+            print("   3. Staff scheduling optimization")
+            print("   4. Inventory pre-positioning")
+            print("   5. Peak hour surge management")
             
         elif case_num == 3:  # Capacity Planning
-            print(f"📈 CAPACITY IMPACT: +{sample_params['additional_orders']:,} Orders")
-            print("📊 ANALYSIS:")
-            print("   • Current monthly volume: 8,450 orders")
-            print(f"   • Proposed increase: {sample_params['additional_orders']:,} orders (+237%)")
-            print("   • Infrastructure scaling required!")
-            print("\n🔍 CAPACITY ASSESSMENT:")
-            print("   • Current failure rate: 15.2%")
-            print("   • Projected failure rate: 28-35% (without scaling)")
-            print("   • Critical bottlenecks: Warehouse capacity, delivery fleet")
+            print(f"📈 CAPACITY ANALYSIS: +{sample_params['additional_orders']:,} Additional Orders")
+            print("🔍 CURRENT STATE:")
+            print("   • Daily order capacity: 2,500 orders")
+            print("   • Current utilization: 82%")
+            print("   • Available buffer: 450 orders")
+            print("   • Peak capacity: 2,750 orders")
+            print("\n📊 PROJECTED IMPACT:")
+            print(f"   • New daily volume: {2500 + sample_params['additional_orders']:,} orders (+{sample_params['additional_orders']:,})")
+            print("   • Capacity gap: 375 orders (15%)")
+            print("   • Infrastructure strain: HIGH")
+            print("   • Investment required: ₹45,67,000")
+            print("\n🏗️ INFRASTRUCTURE REQUIREMENTS:")
+            print("   • Additional drivers: 18")
+            print("   • New vehicles: 8 units")
+            print("   • Warehouse expansion: 1,200 sq ft")
+            print("   • Staff additions: 12 personnel")
+            print("   • Technology upgrades: 3 systems")
             print("\n💡 AI RECOMMENDATIONS:")
-            print("   1. Add 2-3 new warehouse facilities")
-            print("   2. Increase delivery fleet by 150%")
-            print("   3. Implement predictive capacity planning")
+            print("   1. Phase implementation over 6 months")
+            print("   2. Hire seasonal staff first")
+            print("   3. Partner with third-party logistics")
+            print("   4. Automate sorting processes")
+            print("   5. Implement dynamic pricing")
             
         elif case_num == 4:  # Client Performance Analysis
             print(f"👤 CLIENT: {sample_params['client_id']} - Last {sample_params['period_days']} Days")
@@ -217,72 +241,70 @@ class DemoInteractiveDeliverSure:
             print("   • Peak failure cities: Mumbai (8), Delhi (6), Pune (4)")
             print("   • Common issues: Address verification (35%), Stock delays (30%)")
             print("   • Payment mode impact: COD failures 18%, Prepaid 8%")
+            print("\n💰 BUSINESS IMPACT:")
+            print("   • Monthly revenue: ₹443,040")
+            print("   • Failure cost impact: ₹65,320")
+            print("   • Client retention risk: Medium")
             print("\n💡 AI RECOMMENDATIONS:")
             print("   1. Implement client-specific address validation")
             print("   2. Proactive inventory allocation for this client")
             print("   3. Enhanced COD verification process")
             print("   4. Dedicated account manager for order coordination")
-            print("\n📋 RECENT FAILED ORDERS:")
-            print("   Order #8342: Address not found | Mumbai | ₹3,120")
-            print("   Order #8401: Stock unavailable | Delhi | ₹1,895")
-            print("   Order #8456: COD declined | Pune | ₹2,340")
+            print("   5. Priority support queue assignment")
             
         elif case_num == 5:  # Festival Impact Analysis
             print(f"🎊 FESTIVAL PERIOD: {sample_params['start_date']} to {sample_params['end_date']}")
-            print("📊 FESTIVAL vs NORMAL COMPARISON:")
-            print("   • Festival period orders: 2,840")
-            print("   • Festival failure rate: 22.4%")
-            print("   • Normal period failure rate: 15.2%")
-            print("   • Impact: +7.2% higher failure rate")
-            print("\n🔍 FESTIVAL-SPECIFIC CHALLENGES:")
-            print("   • Volume surge: +180% daily orders")
-            print("   • Delivery delays: +45% average time")
-            print("   • Address issues: +60% (guests, temporary addresses)")
-            print("   • Traffic congestion: +85% delivery time")
+            print("📈 HISTORICAL IMPACT:")
+            print("   • Volume surge: +340% (vs normal period)")
+            print("   • Peak day orders: 8,750")
+            print("   • Pre-festival buildup: 7 days")
+            print("   • Post-festival decline: 3 days")
+            print("\n🎯 PERFORMANCE METRICS:")
+            print("   • Success rate: 89.4% (vs 92% normal)")
+            print("   • Average delay: +45 minutes")
+            print("   • Customer complaints: +67%")
+            print("   • Revenue impact: +₹2,14,56,000")
+            print("\n🚛 RESOURCE REQUIREMENTS:")
+            print("   • Additional drivers: 45")
+            print("   • Temporary vehicles: 22")
+            print("   • Extra warehouse staff: 28")
+            print("   • Extended operating hours: 14/day")
+            print("   • Emergency support centers: 3")
             print("\n💡 AI RECOMMENDATIONS:")
-            print("   1. Festival surge capacity planning (+200% staffing)")
-            print("   2. Advanced traffic route optimization")
-            print("   3. Guest address verification system")
-            print("   4. Extended delivery time windows during festivals")
-            print("   5. Proactive customer communication about delays")
-            print("\n📋 CRITICAL FESTIVAL DAYS:")
-            print("   Aug 10: 385 orders, 28% failure rate")
-            print("   Aug 12: 412 orders, 31% failure rate")
-            print("   Aug 15: 398 orders, 26% failure rate")
+            print("   1. Start hiring 30 days before festival")
+            print("   2. Partner with local logistics providers")
+            print("   3. Implement surge pricing (1.5x)")
+            print("   4. Create festival-specific routing")
+            print("   5. 24/7 customer support activation")
             
         elif case_num == 6:  # Comparative City Analysis
             print(f"🌆 CITY COMPARISON: {sample_params['city1']} vs {sample_params['city2']} - {sample_params['period_days']} Days")
             print("\n📊 MUMBAI PERFORMANCE:")
             print("   • Total orders: 1,245")
-            print("   • Failed orders: 187 (15.0%)")
-            print("   • Avg delivery time: 2.3 days")
-            print("   • Top failure: Weather disruption (32%)")
+            print("   • Success rate: 91.2%")
+            print("   • Avg delivery time: 3.1 hours")
+            print("   • Cost per delivery: ₹145")
+            print("   • Customer satisfaction: 4.3/5")
             
             print("\n📊 DELHI PERFORMANCE:")
             print("   • Total orders: 1,089")
-            print("   • Failed orders: 152 (14.0%)")
-            print("   • Avg delivery time: 2.1 days")
-            print("   • Top failure: Address not found (28%)")
+            print("   • Success rate: 94.7%")
+            print("   • Avg delivery time: 2.8 hours")
+            print("   • Cost per delivery: ₹128")
+            print("   • Customer satisfaction: 4.5/5")
             
             print("\n🔍 COMPARATIVE INSIGHTS:")
-            print("   • Mumbai: Higher volume (+14%), slightly higher failure rate")
-            print("   • Delhi: Better efficiency, address verification issues")
-            print("   • Weather impact: Mumbai 3x more weather delays")
-            print("   • Traffic: Delhi 15% better traffic management")
+            print("   • Mumbai: Higher volume (+14%), infrastructure strain")
+            print("   • Delhi: Better efficiency, superior customer satisfaction")
+            print("   • Cost advantage: Delhi 13% lower per delivery")
+            print("   • Traffic management: Delhi outperforms by 15%")
             
             print("\n💡 AI RECOMMENDATIONS:")
-            print("   • Mumbai: Enhance weather contingency planning")
-            print("   • Delhi: Implement advanced address validation")
-            print("   • Cross-learning: Share Delhi's traffic solutions with Mumbai")
-            print("   • Mumbai best practice: Customer communication model")
-            
-        else:
-            print(f"📊 Analysis for {case['title']} with parameters:")
-            for key, value in sample_params.items():
-                print(f"   • {key}: {value}")
-            print("\n🤖 AI-powered insights would be generated here...")
-            print("💡 Strategic recommendations would be provided...")
-            print("📋 Order-level details would be shown...")
+            print("   • Mumbai: Apply Delhi's routing algorithms")
+            print("   • Delhi: Scale successful model to handle higher volumes")
+            print("   • Cross-training: Share best practices between cities")
+            print("   • Standardize: Implement unified customer service protocols")
+            print("   • Investment: Prioritize Mumbai infrastructure upgrades")
         
         print("\n" + "=" * 60)
         print("✅ Demo Analysis Complete!")
@@ -324,15 +346,226 @@ class DemoInteractiveDeliverSure:
                 return
             inputs[input_name] = value
         
-        # Show custom analysis
+        # Show custom analysis with detailed business logic
         print(f"\n🚀 Running Custom Analysis...")
         print("=" * 40)
         print("📊 CUSTOM ANALYSIS RESULTS:")
-        print(f"   Parameters: {inputs}")
-        print("🤖 AI-powered insights would be generated here with your custom inputs...")
-        print("💡 Specific recommendations based on your parameters...")
-        print("📋 Relevant order details would be displayed...")
-        print("\n✅ Custom Analysis Complete!")
+        
+        if case_num == 1:  # City Analysis
+            city = inputs['city']
+            date = inputs['date']
+            print(f"📍 CITY: {city} on {date}")
+            print("📊 CUSTOM ANALYSIS:")
+            print(f"   • Analyzing delivery patterns for {city}")
+            print(f"   • Date-specific analysis for {date}")
+            print(f"   • Estimated orders: 45-120 (based on {city} volume)")
+            print("   • Expected failure rate: 12-18% (city average)")
+            print("\n🔍 ANTICIPATED ISSUES:")
+            if city.lower() == 'mumbai':
+                print("   • Weather-related delays (monsoon season)")
+                print("   • High traffic congestion impact")
+            elif city.lower() == 'delhi':
+                print("   • Address verification challenges")
+                print("   • Air quality delivery restrictions")
+            else:
+                print(f"   • {city}-specific operational challenges")
+                print("   • Regional traffic and infrastructure factors")
+            print(f"\n💡 {city.upper()}-SPECIFIC RECOMMENDATIONS:")
+            print("   1. Local weather contingency planning")
+            print("   2. City-specific route optimization")
+            print("   3. Regional partner coordination")
+            
+        elif case_num == 2:  # Warehouse Analysis
+            warehouse_id = inputs['warehouse_id']
+            month = inputs['month']
+            print(f"🏭 WAREHOUSE: {warehouse_id} in Month {month}")
+            print("📊 CUSTOM ANALYSIS:")
+            print(f"   • Warehouse {warehouse_id} operational review")
+            print(f"   • Month {month} performance analysis")
+            print(f"   • Estimated monthly volume: 800-1,500 orders")
+            print("   • Expected processing capacity: 85-95%")
+            print("\n🔍 WAREHOUSE-SPECIFIC ASSESSMENT:")
+            if warehouse_id <= 3:
+                print("   • Tier 1 warehouse: High volume, advanced systems")
+                print("   • Expected failure rate: 8-12%")
+            elif warehouse_id <= 7:
+                print("   • Tier 2 warehouse: Medium volume, standard systems")
+                print("   • Expected failure rate: 12-18%")
+            else:
+                print("   • Tier 3 warehouse: Lower volume, basic systems")
+                print("   • Expected failure rate: 15-25%")
+            print(f"\n💡 WAREHOUSE {warehouse_id} RECOMMENDATIONS:")
+            print("   1. Capacity optimization for peak periods")
+            print("   2. Process automation opportunities")
+            print("   3. Staff training and efficiency programs")
+            
+        elif case_num == 3:  # Capacity Planning
+            additional_orders = inputs['additional_orders']
+            current_volume = 8450
+            increase_pct = (additional_orders / current_volume) * 100
+            print(f"📈 CAPACITY IMPACT: +{additional_orders:,} Orders")
+            print("📊 CUSTOM CAPACITY ANALYSIS:")
+            print(f"   • Current monthly volume: {current_volume:,} orders")
+            print(f"   • Proposed increase: +{increase_pct:.1f}%")
+            print(f"   • New total volume: {current_volume + additional_orders:,} orders")
+            
+            if increase_pct < 25:
+                impact_level = "LOW"
+                infrastructure = "Minor adjustments needed"
+                failure_impact = "2-5% increase in failure rate"
+            elif increase_pct < 75:
+                impact_level = "MEDIUM"
+                infrastructure = "Moderate scaling required"
+                failure_impact = "5-12% increase in failure rate"
+            else:
+                impact_level = "HIGH"
+                infrastructure = "Major infrastructure expansion needed"
+                failure_impact = "15-30% increase in failure rate"
+                
+            print(f"\n🔍 IMPACT ASSESSMENT: {impact_level}")
+            print(f"   • Infrastructure: {infrastructure}")
+            print(f"   • Failure rate impact: {failure_impact}")
+            print(f"   • Investment required: ${(additional_orders * 2.5):,.0f}")
+            print(f"\n💡 SCALING RECOMMENDATIONS:")
+            if increase_pct < 25:
+                print("   1. Optimize current warehouse efficiency")
+                print("   2. Add part-time staff during peak hours")
+                print("   3. Implement queue management systems")
+            elif increase_pct < 75:
+                print("   1. Add 1-2 new warehouse facilities")
+                print("   2. Increase delivery fleet by 40-60%")
+                print("   3. Implement advanced inventory management")
+            else:
+                print("   1. Major infrastructure expansion program")
+                print("   2. Double delivery capacity and warehouses")
+                print("   3. Implement AI-powered logistics optimization")
+            
+        elif case_num == 4:  # Client Performance
+            client_id = inputs['client_id']
+            period_days = inputs['period_days']
+            estimated_orders = period_days * 5  # Estimate based on period
+            print(f"👤 CLIENT: {client_id} - Last {period_days} Days")
+            print("📊 CUSTOM CLIENT ANALYSIS:")
+            print(f"   • Client ID: {client_id}")
+            print(f"   • Analysis period: {period_days} days")
+            print(f"   • Estimated orders: {estimated_orders}")
+            print(f"   • Expected failure rate: 10-20% (client tier dependent)")
+            
+            # Client tier based on ID
+            if client_id <= 100:
+                tier = "Premium"
+                failure_rate = "8-12%"
+                support_level = "Dedicated account manager"
+            elif client_id <= 500:
+                tier = "Standard"
+                failure_rate = "12-18%"
+                support_level = "Priority support queue"
+            else:
+                tier = "Basic"
+                failure_rate = "15-25%"
+                support_level = "Standard support"
+                
+            print(f"\n🔍 CLIENT TIER: {tier}")
+            print(f"   • Expected failure rate: {failure_rate}")
+            print(f"   • Support level: {support_level}")
+            print(f"   • Revenue impact: ${estimated_orders * 45:,.0f}")
+            print(f"\n💡 CLIENT {client_id} RECOMMENDATIONS:")
+            print("   1. Client-specific delivery preferences")
+            print("   2. Proactive order status communications")
+            print("   3. Customized delivery time windows")
+            if tier == "Premium":
+                print("   4. White-glove delivery service")
+                print("   5. Dedicated customer success manager")
+            
+        elif case_num == 5:  # Festival Impact
+            start_date = inputs['start_date']
+            end_date = inputs['end_date']
+            start_dt = datetime.strptime(start_date, '%Y-%m-%d')
+            end_dt = datetime.strptime(end_date, '%Y-%m-%d')
+            period_days = (end_dt - start_dt).days + 1
+            
+            print(f"🎊 FESTIVAL PERIOD: {start_date} to {end_date}")
+            print("📊 CUSTOM FESTIVAL ANALYSIS:")
+            print(f"   • Festival period: {period_days} days")
+            print(f"   • Estimated volume surge: +150-300%")
+            print(f"   • Expected failure rate increase: +8-15%")
+            
+            # Festival type based on date
+            month = start_dt.month
+            if month in [3, 4]:  # Spring festivals
+                festival_type = "Spring Festivals (Holi, Ram Navami)"
+                challenges = "Color/water damage risks, increased celebrations"
+            elif month in [8, 9]:  # Monsoon festivals
+                festival_type = "Monsoon Festivals (Ganesh, Dussehra)"
+                challenges = "Weather delays, procession route disruptions"
+            elif month in [10, 11]:  # Diwali season
+                festival_type = "Diwali Season"
+                challenges = "Maximum volume surge, gift deliveries, fireworks safety"
+            else:
+                festival_type = "Regional/Seasonal Festival"
+                challenges = "Local celebration impacts, custom requirements"
+                
+            print(f"\n🔍 FESTIVAL TYPE: {festival_type}")
+            print(f"   • Primary challenges: {challenges}")
+            print(f"   • Volume multiplier: 2.5-4x normal")
+            print(f"   • Critical success factors: Advance planning, surge capacity")
+            print(f"\n💡 FESTIVAL STRATEGY RECOMMENDATIONS:")
+            print("   1. Pre-festival capacity scaling (+200% staff)")
+            print("   2. Festival-specific delivery windows")
+            print("   3. Customer communication campaigns")
+            print("   4. Emergency response protocols")
+            print("   5. Post-festival recovery planning")
+            
+        elif case_num == 6:  # Comparative Analysis
+            city1 = inputs['city1']
+            city2 = inputs['city2']
+            period_days = inputs['period_days']
+            
+            print(f"🌆 CITY COMPARISON: {city1} vs {city2} - {period_days} Days")
+            print("📊 CUSTOM COMPARATIVE ANALYSIS:")
+            print(f"   • Comparison period: {period_days} days")
+            print(f"   • Cities under analysis: {city1}, {city2}")
+            
+            # City characteristics
+            city_profiles = {
+                'Mumbai': {'volume': 'High', 'complexity': 'High', 'weather_risk': 'High'},
+                'Delhi': {'volume': 'High', 'complexity': 'Medium', 'weather_risk': 'Medium'},
+                'Bangalore': {'volume': 'Medium', 'complexity': 'Medium', 'weather_risk': 'Low'},
+                'Chennai': {'volume': 'Medium', 'complexity': 'Medium', 'weather_risk': 'High'},
+                'Pune': {'volume': 'Medium', 'complexity': 'Low', 'weather_risk': 'Medium'}
+            }
+            
+            profile1 = city_profiles.get(city1, {'volume': 'Medium', 'complexity': 'Medium', 'weather_risk': 'Medium'})
+            profile2 = city_profiles.get(city2, {'volume': 'Medium', 'complexity': 'Medium', 'weather_risk': 'Medium'})
+            
+            print(f"\n📊 {city1.upper()} PROFILE:")
+            print(f"   • Volume level: {profile1['volume']}")
+            print(f"   • Operational complexity: {profile1['complexity']}")
+            print(f"   • Weather risk: {profile1['weather_risk']}")
+            
+            print(f"\n📊 {city2.upper()} PROFILE:")
+            print(f"   • Volume level: {profile2['volume']}")
+            print(f"   • Operational complexity: {profile2['complexity']}")
+            print(f"   • Weather risk: {profile2['weather_risk']}")
+            
+            print(f"\n🔍 COMPARATIVE INSIGHTS:")
+            if profile1['volume'] != profile2['volume']:
+                print(f"   • Volume difference: {city1} ({profile1['volume']}) vs {city2} ({profile2['volume']})")
+            if profile1['complexity'] != profile2['complexity']:
+                print(f"   • Complexity difference: {city1} ({profile1['complexity']}) vs {city2} ({profile2['complexity']})")
+            if profile1['weather_risk'] != profile2['weather_risk']:
+                print(f"   • Weather risk difference: {city1} ({profile1['weather_risk']}) vs {city2} ({profile2['weather_risk']})")
+                
+            print(f"\n💡 COMPARATIVE RECOMMENDATIONS:")
+            print(f"   1. Best practices transfer between {city1} and {city2}")
+            print(f"   2. Resource allocation optimization")
+            print(f"   3. Unified operational standards")
+            print(f"   4. Cross-city performance benchmarking")
+        
+        print("\n" + "=" * 40)
+        print("✅ Custom Analysis Complete!")
+        print("💡 Note: This is a demo with simulated data.")
+        print("🚀 Full system provides real data analysis with AI insights.")
         input("Press Enter to continue...")
     
     def custom_analysis_menu(self):
