@@ -109,6 +109,21 @@ class AIEnhancedDeliveryAnalyzer:
         
         print("✓ Data preprocessing completed")
     
+    def clean_value(self, value, default="Not available"):
+        """Clean technical values and make them user-friendly"""
+        if pd.isna(value) or value == '' or str(value).lower() in ['nan', 'none', 'null']:
+            return default
+        return str(value)
+    
+    def clean_numeric_value(self, value, default=0):
+        """Clean numeric values and return proper numeric type"""
+        if pd.isna(value) or value == '' or str(value).lower() in ['nan', 'none', 'null']:
+            return default
+        try:
+            return float(value)
+        except (ValueError, TypeError):
+            return default
+    
     def correlate_failure_causes(self, order_ids):
         """Correlate failure causes across different data sources"""
         correlations = []
@@ -120,48 +135,48 @@ class AIEnhancedDeliveryAnalyzer:
             order = self.orders[self.orders['order_id'] == order_id].iloc[0] if len(self.orders[self.orders['order_id'] == order_id]) > 0 else None
             if order is not None:
                 correlation.update({
-                    'order_status': order['status'],
-                    'failure_reason': order['failure_reason'],
-                    'city': order['city'],
+                    'order_status': self.clean_value(order['status']),
+                    'failure_reason': self.clean_value(order['failure_reason']),
+                    'city': self.clean_value(order['city']),
                     'order_date': order['order_date'],
-                    'client_id': order['client_id'],
-                    'amount': order['amount'],
-                    'payment_mode': order['payment_mode']
+                    'client_id': self.clean_value(order['client_id']),
+                    'amount': self.clean_value(order['amount']),
+                    'payment_mode': self.clean_value(order['payment_mode'])
                 })
             
             # Get fleet log details
             fleet_log = self.fleet_logs[self.fleet_logs['order_id'] == order_id]
             if not fleet_log.empty:
                 correlation.update({
-                    'gps_delay_notes': fleet_log.iloc[0]['gps_delay_notes'],
-                    'route_code': fleet_log.iloc[0]['route_code'],
-                    'driver_id': fleet_log.iloc[0]['driver_id']
+                    'gps_delay_notes': self.clean_value(fleet_log.iloc[0]['gps_delay_notes']),
+                    'route_code': self.clean_value(fleet_log.iloc[0]['route_code']),
+                    'driver_id': self.clean_value(fleet_log.iloc[0]['driver_id'])
                 })
             
             # Get warehouse log details
             warehouse_log = self.warehouse_logs[self.warehouse_logs['order_id'] == order_id]
             if not warehouse_log.empty:
                 correlation.update({
-                    'warehouse_notes': warehouse_log.iloc[0]['notes'],
-                    'warehouse_id': warehouse_log.iloc[0]['warehouse_id']
+                    'warehouse_notes': self.clean_value(warehouse_log.iloc[0]['notes']),
+                    'warehouse_id': self.clean_value(warehouse_log.iloc[0]['warehouse_id'])
                 })
             
             # Get external factors
             external = self.external_factors[self.external_factors['order_id'] == order_id]
             if not external.empty:
                 correlation.update({
-                    'traffic_condition': external.iloc[0]['traffic_condition'],
-                    'weather_condition': external.iloc[0]['weather_condition'],
-                    'event_type': external.iloc[0]['event_type']
+                    'traffic_condition': self.clean_value(external.iloc[0]['traffic_condition']),
+                    'weather_condition': self.clean_value(external.iloc[0]['weather_condition']),
+                    'event_type': self.clean_value(external.iloc[0]['event_type'])
                 })
             
             # Get customer feedback
             feedback = self.feedback[self.feedback['order_id'] == order_id]
             if not feedback.empty:
                 correlation.update({
-                    'customer_feedback': feedback.iloc[0]['feedback_text'],
-                    'sentiment': feedback.iloc[0]['sentiment'],
-                    'rating': feedback.iloc[0]['rating']
+                    'customer_feedback': self.clean_value(feedback.iloc[0]['feedback_text']),
+                    'sentiment': self.clean_value(feedback.iloc[0]['sentiment']),
+                    'rating': self.clean_value(feedback.iloc[0]['rating'])
                 })
             
             correlations.append(correlation)
@@ -225,14 +240,19 @@ OPERATIONAL ISSUES:
 CUSTOMER FEEDBACK THEMES:
 {json.dumps(analysis_data.get('feedback_themes', {}), indent=2)}
 
+SPECIFIC FAILED ORDER DETAILS:
+{json.dumps(analysis_data.get('failed_order_details', []), indent=2)}
+
 Please provide:
 1. ROOT CAUSE ANALYSIS: Identify the top 3 root causes with their interconnections
 2. BUSINESS IMPACT: Quantify the impact on operations, costs, and customer satisfaction
 3. STRATEGIC RECOMMENDATIONS: Provide 5 specific, actionable recommendations prioritized by impact and feasibility
 4. PREDICTIVE INSIGHTS: Identify potential future risks and early warning indicators
 5. SUCCESS METRICS: Suggest KPIs to measure improvement
+6. ORDER-SPECIFIC ACTIONS: Reference specific order IDs where immediate action is needed
 
 Format your response in a clear, executive-friendly manner with bullet points and specific numbers where applicable.
+Include order IDs when providing specific examples or recommendations.
 """
         return prompt
     
@@ -277,6 +297,25 @@ Format your response in a clear, executive-friendly manner with bullet points an
         # Correlate failure causes
         correlations = self.correlate_failure_causes(failed_orders['order_id'].tolist()[:10])
         
+        # Prepare detailed order information
+        failed_order_details = []
+        for corr in correlations:
+            order_detail = {
+                'order_id': int(self.clean_numeric_value(corr.get('order_id'), 0)),
+                'failure_reason': self.clean_value(corr.get('failure_reason'), 'Not available'),
+                'customer_feedback': self.clean_value(corr.get('customer_feedback'), 'No feedback')[:100] if corr.get('customer_feedback') and corr.get('customer_feedback') != 'Not available' else 'No feedback',
+                'warehouse_notes': self.clean_value(corr.get('warehouse_notes'), 'No warehouse notes'),
+                'gps_delay_notes': self.clean_value(corr.get('gps_delay_notes'), 'No GPS notes'),
+                'external_factors': {
+                    'weather': self.clean_value(corr.get('weather_condition'), 'Not available'),
+                    'traffic': self.clean_value(corr.get('traffic_condition'), 'Not available'),
+                    'event': self.clean_value(corr.get('event_type'), 'Not available')
+                },
+                'amount': self.clean_numeric_value(corr.get('amount'), 0.0),
+                'client_id': int(self.clean_numeric_value(corr.get('client_id'), 0))
+            }
+            failed_order_details.append(order_detail)
+        
         # Prepare analysis data for AI
         analysis_data = {
             'total_orders': len(city_orders),
@@ -286,7 +325,8 @@ Format your response in a clear, executive-friendly manner with bullet points an
             'external_factors': dict(Counter([f"{c.get('weather_condition', '')} weather, {c.get('traffic_condition', '')} traffic" 
                                             for c in correlations if c.get('weather_condition') or c.get('traffic_condition')])),
             'operational_issues': dict(Counter([c.get('warehouse_notes') for c in correlations if c.get('warehouse_notes')])),
-            'feedback_themes': dict(Counter([c.get('customer_feedback', '')[:50] for c in correlations if c.get('customer_feedback')]))
+            'feedback_themes': dict(Counter([c.get('customer_feedback', '')[:50] for c in correlations if c.get('customer_feedback')])),
+            'failed_order_details': failed_order_details
         }
         
         use_case_context = f"City-specific delivery analysis for {city} on {date}. Focus on identifying location-specific challenges and infrastructure-related issues."
@@ -294,6 +334,14 @@ Format your response in a clear, executive-friendly manner with bullet points an
         print("🤖 GENERATING AI-POWERED INSIGHTS...")
         ai_insights = self.generate_ai_insights(analysis_data, use_case_context)
         print("\n" + ai_insights)
+        
+        # Print order summary for quick reference
+        print(f"\n📋 FAILED ORDERS SUMMARY:")
+        for detail in failed_order_details[:5]:  # Show first 5 orders
+            print(f"   Order #{detail['order_id']}: {detail['failure_reason']} | Amount: ₹{detail['amount']}")
+        
+        if len(failed_order_details) > 5:
+            print(f"   ... and {len(failed_order_details) - 5} more orders")
         
         return analysis_data
     
@@ -323,6 +371,27 @@ Format your response in a clear, executive-friendly manner with bullet points an
         # Correlate failure causes
         correlations = self.correlate_failure_causes(failed_orders['order_id'].tolist())
         
+        # Prepare detailed order information for warehouse analysis
+        warehouse_order_details = []
+        for corr in correlations:
+            order_detail = {
+                'order_id': int(self.clean_numeric_value(corr.get('order_id'), 0)),
+                'failure_reason': self.clean_value(corr.get('failure_reason'), 'Not available'),
+                'warehouse_notes': self.clean_value(corr.get('warehouse_notes'), 'No warehouse notes'),
+                'gps_delay_notes': self.clean_value(corr.get('gps_delay_notes'), 'No GPS notes'),
+                'city': self.clean_value(corr.get('city'), 'Not available'),
+                'amount': self.clean_numeric_value(corr.get('amount'), 0.0),
+                'client_id': int(self.clean_numeric_value(corr.get('client_id'), 0)),
+                'customer_rating': self.clean_numeric_value(corr.get('rating'), 0.0),
+                'customer_sentiment': self.clean_value(corr.get('sentiment'), 'Not available'),
+                'external_factors': {
+                    'weather': self.clean_value(corr.get('weather_condition'), 'Not available'),
+                    'traffic': self.clean_value(corr.get('traffic_condition'), 'Not available'),
+                    'event': self.clean_value(corr.get('event_type'), 'Not available')
+                }
+            }
+            warehouse_order_details.append(order_detail)
+        
         # Prepare analysis data for AI
         analysis_data = {
             'warehouse_name': warehouse_name,
@@ -334,9 +403,10 @@ Format your response in a clear, executive-friendly manner with bullet points an
             'transportation_issues': dict(Counter([c.get('gps_delay_notes') for c in correlations if c.get('gps_delay_notes')])),
             'external_factors': dict(Counter([f"{c.get('weather_condition', '')} weather" for c in correlations if c.get('weather_condition')])),
             'customer_satisfaction': {
-                'avg_rating': np.mean([c.get('rating', 0) for c in correlations if c.get('rating')]) if correlations else 0,
+                'avg_rating': np.mean([detail['customer_rating'] for detail in warehouse_order_details if detail['customer_rating'] > 0]) if warehouse_order_details else 0,
                 'negative_feedback_count': len([c for c in correlations if c.get('sentiment') == 'Negative'])
-            }
+            },
+            'failed_order_details': warehouse_order_details
         }
         
         use_case_context = f"Warehouse operational analysis for {warehouse_name} in month {month}. Focus on operational efficiency, process bottlenecks, and capacity optimization opportunities."
@@ -344,6 +414,30 @@ Format your response in a clear, executive-friendly manner with bullet points an
         print("🤖 GENERATING AI-POWERED WAREHOUSE INSIGHTS...")
         ai_insights = self.generate_ai_insights(analysis_data, use_case_context)
         print("\n" + ai_insights)
+        
+        # Print warehouse-specific order summary
+        print(f"\n📋 WAREHOUSE FAILED ORDERS BREAKDOWN:")
+        warehouse_issues = {}
+        transportation_issues = {}
+        for detail in warehouse_order_details:
+            # Categorize by issue type
+            if detail['warehouse_notes'] and detail['warehouse_notes'] != 'No warehouse notes':
+                if detail['warehouse_notes'] not in warehouse_issues:
+                    warehouse_issues[detail['warehouse_notes']] = []
+                warehouse_issues[detail['warehouse_notes']].append(detail['order_id'])
+            
+            if detail['gps_delay_notes'] and detail['gps_delay_notes'] != 'No GPS notes':
+                if detail['gps_delay_notes'] not in transportation_issues:
+                    transportation_issues[detail['gps_delay_notes']] = []
+                transportation_issues[detail['gps_delay_notes']].append(detail['order_id'])
+        
+        print("   🏭 Warehouse Operations Issues:")
+        for issue, order_ids in warehouse_issues.items():
+            print(f"     • {issue}: Orders {', '.join(map(str, order_ids[:3]))}{' ...' if len(order_ids) > 3 else ''}")
+        
+        print("   🚛 Transportation Issues:")
+        for issue, order_ids in transportation_issues.items():
+            print(f"     • {issue}: Orders {', '.join(map(str, order_ids[:3]))}{' ...' if len(order_ids) > 3 else ''}")
         
         return analysis_data
     
@@ -420,6 +514,52 @@ Format your response in a clear, executive-friendly manner with bullet points an
             }
         return {'volume_failure_correlation': 0, 'high_volume_days_failure_rate': 0}
     
+    def generate_order_level_report(self, failed_order_ids, report_title="Failed Orders Report"):
+        """Generate detailed order-level analysis report"""
+        print(f"\n📊 {report_title}")
+        print("=" * 60)
+        
+        correlations = self.correlate_failure_causes(failed_order_ids)
+        
+        for i, corr in enumerate(correlations[:10], 1):  # Show top 10 orders
+            print(f"\n{i}. ORDER #{corr.get('order_id', 'Not available')}")
+            print(f"   💰 Amount: ₹{corr.get('amount', 'Not available')}")
+            print(f"   🏢 Client: {corr.get('client_id', 'Not available')}")
+            print(f"   📍 City: {corr.get('city', 'Not available')}")
+            print(f"   ❌ Failure: {corr.get('failure_reason', 'Not available')}")
+            
+            warehouse_notes = self.clean_value(corr.get('warehouse_notes'))
+            if warehouse_notes != 'Not available':
+                print(f"   🏭 Warehouse: {warehouse_notes}")
+            
+            gps_notes = self.clean_value(corr.get('gps_delay_notes'))
+            if gps_notes != 'Not available':
+                print(f"   🚛 Fleet: {gps_notes}")
+            
+            external = []
+            weather = self.clean_value(corr.get('weather_condition'))
+            if weather != 'Not available':
+                external.append(f"Weather: {weather}")
+            traffic = self.clean_value(corr.get('traffic_condition'))
+            if traffic != 'Not available':
+                external.append(f"Traffic: {traffic}")
+            event = self.clean_value(corr.get('event_type'))
+            if event != 'Not available':
+                external.append(f"Event: {event}")
+            
+            if external:
+                print(f"   🌍 External: {', '.join(external)}")
+            
+            customer_feedback = self.clean_value(corr.get('customer_feedback'))
+            if customer_feedback != 'Not available':
+                feedback = customer_feedback[:80]
+                print(f"   💬 Feedback: \"{feedback}{'...' if len(customer_feedback) > 80 else ''}\"")
+        
+        if len(correlations) > 10:
+            print(f"\n... and {len(correlations) - 10} more failed orders")
+        
+        return correlations
+    
     def demo_ai_capabilities(self):
         """Demonstrate AI-enhanced analysis capabilities"""
         print("🤖 DELIVERSURE WITH AI-ENHANCED INSIGHTS")
@@ -431,9 +571,20 @@ Format your response in a clear, executive-friendly manner with bullet points an
             print("=" * 80)
         
         # Demo the AI-enhanced analyses
-        self.ai_enhanced_city_analysis("Mumbai", "2025-04-23")
-        self.ai_enhanced_warehouse_analysis(9, "08")
-        self.ai_enhanced_capacity_planning(20000)
+        mumbai_analysis = self.ai_enhanced_city_analysis("Mumbai", "2025-04-23")
+        warehouse_analysis = self.ai_enhanced_warehouse_analysis(9, "08")
+        capacity_analysis = self.ai_enhanced_capacity_planning(20000)
+        
+        # Generate detailed order reports
+        if mumbai_analysis['failed_orders'] > 0:
+            mumbai_failed_orders = [detail['order_id'] for detail in mumbai_analysis.get('failed_order_details', [])]
+            if mumbai_failed_orders:
+                self.generate_order_level_report(mumbai_failed_orders, "Mumbai Failed Orders - Detailed Report")
+        
+        if warehouse_analysis['failed_orders'] > 0:
+            warehouse_failed_orders = [detail['order_id'] for detail in warehouse_analysis.get('failed_order_details', [])]
+            if warehouse_failed_orders:
+                self.generate_order_level_report(warehouse_failed_orders, "Warehouse 9 Failed Orders - Detailed Report")
         
         print("\n" + "=" * 80)
         print("🎯 AI ENHANCEMENT BENEFITS:")
@@ -442,6 +593,7 @@ Format your response in a clear, executive-friendly manner with bullet points an
         print("   ✅ Predictive recommendations based on pattern recognition")
         print("   ✅ Strategic guidance for complex operational decisions")
         print("   ✅ Automatic adaptation to changing business conditions")
+        print("   ✅ Order-level details for immediate action and investigation")
 
 # Example usage and configuration
 if __name__ == "__main__":
