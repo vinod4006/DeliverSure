@@ -18,6 +18,28 @@ DeliverSure implements a simple yet powerful correlation engine that:
 
 ## Features
 
+### 🎯 Interactive User Interface
+
+DeliverSure includes a sophisticated interactive system that makes AI-powered logistics analysis accessible to business users:
+
+#### **Menu-Driven Navigation**
+- Professional welcome screen with system status
+- Sample use cases with pre-configured demonstrations  
+- Custom analysis with guided input validation
+- Architecture viewer for technical understanding
+
+#### **Progressive User Experience**
+- **Explore First**: View sample analyses to understand capabilities
+- **Try Custom**: Run analyses with your own parameters after seeing examples
+- **Learn Gradually**: Guided prompts with helpful suggestions
+- **Error-Proof**: Input validation with clear error messages and suggestions
+
+#### **Business-Ready Interface**
+- Clean, professional presentation suitable for stakeholder demos
+- Real-time insights with order-level actionable details
+- Seamless flow between different analysis types
+- Graceful handling of user input and session management
+
 ### 🔄 Multi-Source Data Integration
 - Orders and shipment data (14,949 records)
 - Fleet and driver logs (10,002 records)  
@@ -82,6 +104,9 @@ python delivery_analyzer.py
 
 # Run AI-enhanced analysis (requires API key)
 python ai_enhanced_analyzer.py
+
+# Run interactive system with menu-driven interface
+python demo_interactive.py
 
 # View comprehensive system architecture diagram
 python architecture_diagram.py
@@ -281,6 +306,8 @@ DeliverSure/
 ├── comprehensive_analyzer.py     # Full 6 use case implementation
 ├── delivery_analyzer.py         # Basic 3 use case implementation  
 ├── ai_enhanced_analyzer.py      # AI-powered insights with LLM integration
+├── demo_interactive.py          # Interactive menu-driven system demo
+├── interactive_analyzer.py      # Full interactive system with AI integration
 ├── demo_script.py               # Guided demo for video recording
 ├── architecture_diagram.py      # System architecture diagram generator
 ├── DeliverSure_Solution_Documentation.md
